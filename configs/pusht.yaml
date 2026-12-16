@@ -1,0 +1,19 @@
+world:
+  env_name: swm/PushT-v1
+  history_size: 1
+  frame_skip: 1
+
+evaluation:
+  image_size: 224
+  execute_steps: 25
+  goal_offsets: [25, 50, 75]
+  callables:
+    - method: _set_state
+      args:
+        state:
+          value: state
+    - method: _set_goal_state
+      args:
+        goal_state:
+          value: goal_state
+

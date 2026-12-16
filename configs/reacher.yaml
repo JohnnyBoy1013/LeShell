@@ -1,0 +1,22 @@
+world:
+  env_name: swm/ReacherDMControl-v0
+  history_size: 1
+  frame_skip: 1
+  task: qpos_match
+
+evaluation:
+  image_size: 224
+  execute_steps: 25
+  goal_offsets: [25, 50, 75]
+  callables:
+    - method: set_state
+      args:
+        qpos:
+          value: qpos
+        qvel:
+          value: qvel
+
+    - method: set_target_qpos
+      args:
+        target_qpos:
+          value: goal_qpos

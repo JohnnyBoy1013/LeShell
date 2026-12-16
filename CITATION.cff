@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use LeShell in your research, please cite this work."
+title: "LeShell: Planning on the Gaussian Shell of LeWorldModel"
+type: software
+version: 0.1.0
+authors:
+  - given-names: Kai
+    family-names: Lv
+    affiliation: School of Computer Science, Wuhan University
+  - given-names: Xingping
+    family-names: Dong
+    affiliation: School of Computer Science, Wuhan University
+repository-code: "https://github.com/JohnnyBoy1013/LeShell"

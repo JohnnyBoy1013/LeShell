@@ -1,0 +1,13 @@
+* text=auto
+*.py text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+# These files have fixed SHA-256 fingerprints.
+configs/*.yaml -text
+protocol/**/*.json -text
+*.webp binary
+*.woff2 binary
+*.gif binary
+*.png binary
+*.pdf binary

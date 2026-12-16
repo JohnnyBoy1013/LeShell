@@ -1,0 +1,32 @@
+world:
+  env_name: swm/OGBCube-v0
+  history_size: 1
+  frame_skip: 1
+  env_type: single
+  ob_type: states
+  multiview: False
+  width: 224
+  height: 224
+  visualize_info: False
+  terminate_at_goal: True
+
+evaluation:
+  image_size: 224
+  execute_steps: 25
+  goal_offsets: [25, 50, 75]
+  callables:
+    - method: set_state
+      args:
+        qpos:
+          value: qpos
+        qvel:
+          value: qvel
+    - method: set_target_pos
+      args:
+        cube_id:
+          value: 0
+          in_dataset: False
+        target_pos:
+          value: goal_privileged_block_0_pos
+        target_quat:
+          value: goal_privileged_block_0_quat
