@@ -5,19 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>LeShell · Planning on the Gaussian Shell of LeWorldModel</title>
   <meta name="description" content="LeShell learns to propose actions and estimate progress for planning with a frozen LeWorldModel. Explore four recorded rollouts, the method, and results.">
+  <meta name="author" content="Kai Lv, Heng Fan, Xingping Dong">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="LeShell: Planning on the Gaussian Shell of LeWorldModel">
-  <meta property="og:description" content="Goal-conditioned planning in 116 predictions per decision. A research project from Wuhan University.">
+  <meta property="og:description" content="Goal-conditioned planning in 116 predictions per decision. A research project from Wuhan University and the University of North Texas.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://johnnyboy1013.github.io/leshell-project/">
+  <link rel="canonical" href="https://johnnyboy1013.github.io/leshell-project/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="records.js"></script>
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=4">
+  <script defer src="records.js?v=3"></script>
+  <script defer src="data/traces.js"></script>
+  <script defer src="shell.js?v=2"></script>
+  <script defer src="site.js?v=3"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7A11.6 11.6 0 0 0 8.34 23.3c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.39-3.91-1.39-.53-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.39.97.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.46-2.31 1.2-3.13-.12-.29-.52-1.47.12-3.08 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.81 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.61.24 2.79.12 3.08a4.5 4.5 0 0 1 1.19 3.13c0 4.45-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
-    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
     <symbol id="cite" viewBox="0 0 24 24"><path d="M9 4H7Q5 4 5 6v3q0 3-3 3 3 0 3 3v3q0 2 2 2h2M15 4h2q2 0 2 2v3q0 3 3 3-3 0-3 3v3q0 2-2 2h-2"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="3.7"/></symbol>
@@ -36,7 +39,6 @@
         <a href="#rollouts">Rollouts</a>
         <a href="#method">Method</a>
         <a href="#results">Results</a>
-        <a href="#reproduce">Reproduce</a>
         <a href="#citation">Citation</a>
       </nav>
     </div>
@@ -45,21 +47,45 @@
     <div class="wrap hero">
       <div class="hero-copy">
         <h1><span class="sr-only">LeShell: </span>Planning on the<br><em>Gaussian Shell</em> of<br>LeWorldModel</h1>
-        <div class="authors"><a href="https://johnnyboy1013.github.io/">Kai Lv</a><a href="https://xingpingdong.github.io/">Xingping Dong<sup title="Corresponding author">†</sup></a></div>
-        <p class="affiliation">School of Computer Science, Wuhan University</p>
+        <div class="authors">
+          <a href="https://johnnyboy1013.github.io/">Kai Lv<sup>1</sup></a>
+          <a href="https://hengfan2010.github.io/">Heng Fan<sup>2</sup></a>
+          <a href="https://xingpingdong.github.io/">Xingping Dong<sup title="Corresponding author">1,†</sup></a>
+        </div>
+        <div class="affiliation">
+          <p><sup>1</sup> School of Computer Science, Wuhan University</p>
+          <p><sup>2</sup> Department of Computer Science and Engineering, University of North Texas</p>
+          <p class="correspondence"><sup>†</sup> Corresponding author</p>
+        </div>
         <div class="buttons">
-          <a class="button primary" href="https://github.com/JohnnyBoy1013/LeShell"><svg><use href="#gh"/></svg>Code</a>
-          <a class="button" href="https://github.com/JohnnyBoy1013/LeShell/releases/tag/v0.1.0"><svg><use href="#layers"/></svg>Checkpoints</a>
+          <a class="button primary" href="#rollouts"><svg><use href="#play"/></svg>Demo</a>
+          <a class="button" href="assets/figures/method.pdf"><svg><use href="#paper"/></svg>Method PDF</a>
           <a class="button" href="#citation"><svg><use href="#cite"/></svg>BibTeX</a>
         </div>
       </div>
-      <figure class="art"><img src="assets/shell.webp" width="1668" height="1350" alt="Conceptual illustration of LeShell. A branching search on a Gaussian shell follows a selected path from a start state to a goal." fetchpriority="high"></figure>
+      <figure class="art">
+        <div class="shell" id="hero-shell">
+          <img src="assets/shell.webp?v=2" width="1668" height="1350" alt="" fetchpriority="high">
+          <svg viewBox="0 0 556 450" role="img" aria-label="Search illustration with a start on the equator and the goal at the north pole."></svg>
+          <button id="shell-open" type="button" hidden aria-haspopup="dialog"></button>
+          <div id="shell-readout" hidden>
+            <button class="shell-play" type="button" aria-label="Play rollouts"><svg><use href="#play"/></svg></button>
+            <output aria-live="off"></output>
+          </div>
+        </div>
+        <figcaption>
+          <div class="shell-strip" role="group" aria-label="Show the search illustration or a recorded trajectory">
+            <button type="button" aria-pressed="true" data-trace="-1">Search</button>
+          </div>
+          <div class="shell-key"><span id="line-key">Search schematic</span><span id="cloud-key">582,096 validation frames</span></div>
+        </figcaption>
+      </figure>
     </div>
     <section class="demo" id="rollouts" aria-labelledby="rollout-title">
       <div class="wrap">
         <div class="topline">
           <div><h2 id="rollout-title">Closed-loop rollouts</h2>
-            <p class="subtitle">Four held-out episodes with a 75-step goal offset. Select a task to inspect its plan.</p>
+            <p class="subtitle">The four examples from the paper, aligned by rollout progress. Select a task to compare its trajectory with the goal.</p>
           </div>
           <div class="segmented" role="group" aria-label="Choose view">
             <button id="show-rollout" type="button" aria-pressed="true">Rollout</button>
@@ -67,12 +93,13 @@
           </div>
         </div>
         <div id="film" class="film"></div>
-        <noscript><p>Turn on JavaScript to play the episodes and switch goal offsets. <a href="data/results.md">Read the full results</a>.</p></noscript>
+        <noscript><p>Turn on JavaScript to play the interactive episodes and switch goal offsets.</p></noscript>
         <div class="transport">
           <button type="button" class="toggle icon-button" aria-label="Play rollouts"><svg><use href="#play"/></svg></button>
-          <input type="range" min="0" max="75" step="1" value="0" aria-label="Environment step">
-          <output class="counter">Step 00 / 75</output>
+          <input type="range" min="0" max="120" step="1" value="0" aria-label="Rollout progress">
+          <output class="counter">0%</output>
         </div>
+        <div class="links"><a href="media/rollouts.mp4" download>Download rollouts (MP4)</a></div>
       </div>
     </section>
     <section class="wrap section" id="method">
@@ -97,7 +124,7 @@
       <div class="wrap">
         <p class="kicker">Results</p>
         <h2>One search budget across three goal offsets</h2>
-        <p class="lead">LeShell uses 116 predictor calls per decision and plans 25 controls at a time. We evaluate the same models at all three offsets without further training.</p>
+        <p class="lead" id="result-lead">LeShell plans 25 actions at a time with 116 predictor calls. All three offsets use the same weights.</p>
         <div class="table-head"><h3>Closed-loop success <span>(%)</span></h3>
           <div id="offsets" class="segmented" role="group" aria-label="Goal offset">
             <button type="button" data-offset="25" aria-pressed="true">25 steps</button>
@@ -105,53 +132,70 @@
             <button type="button" data-offset="75" aria-pressed="false">75 steps</button>
           </div>
         </div>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Selected planners using frozen LeWM">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Table 1. Closed-loop success and decision time">
           <table>
             <caption class="sr-only">Success by task and mean decision time at the standard offset</caption>
-            <thead><tr><th scope="col">Planner</th><th scope="col">TwoRoom</th><th scope="col">Push-T</th><th scope="col">Reacher</th><th scope="col">OGBench-Cube</th><th scope="col">Average</th><th scope="col">Time<sup>†</sup></th></tr></thead>
+            <thead><tr><th scope="col">Method</th><th scope="col">TwoRoom</th><th scope="col">Push-T</th><th scope="col">Reacher</th><th scope="col">OGBench-Cube</th><th scope="col">Average</th><th scope="col">Time<sup>†</sup></th></tr></thead>
             <tbody id="numbers"></tbody>
           </table>
         </div>
         <p class="note" id="results-note" aria-live="polite"></p>
-        <p class="note">† Mean planning time at the 25-step offset on one RTX 4090. LeShell takes 7.0 ms with CUDA Graph replay and 17.1 ms with eager PyTorch.</p>
-        <div class="links"><a href="data/benchmarks.csv" download>Comparison CSV</a><a href="data/success.json" download>LeShell results by seed</a><a href="assets/figures/fig_training_curves.pdf">Training curves</a></div>
+        <p class="note">† Time is measured per 25-step window at the 25-step offset on one RTX 4090. GC-IDM* predicts five actions at a time, so we report its cumulative time within that window.</p>
+        <details class="efficiency">
+          <summary>Strict-budget success and mean steps</summary>
+          <p class="note">Success counts only episodes that reach the goal within the indicated offset. Mean steps include all episodes, counting failures at the full budget of 50, 100 or 150 steps.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Table 2. Execution efficiency">
+            <table>
+              <caption class="sr-only">Strict-budget success rates and mean executed steps at the three offsets</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col">≤25 (%)</th><th scope="col">Steps</th><th scope="col">≤50 (%)</th><th scope="col">Steps</th><th scope="col">≤75 (%)</th><th scope="col">Steps</th></tr></thead>
+              <tbody id="efficiency-rows"></tbody>
+            </table>
+          </div>
+        </details>
+        <div class="links"><a href="data/benchmarks.csv" download>Success CSV</a><a href="data/efficiency.csv" download>Efficiency CSV</a><a href="data/success.json" download>LeShell by seed</a><a href="data/comparison.md" download>Both tables</a></div>
       </div>
-    </section>
-    <section class="wrap section" id="reproduce">
-      <p class="kicker">Reproduce</p>
-      <h2>Train and evaluate LeShell</h2>
-      <p class="lead">The repository includes the episode splits, all 3,000 evaluation cases and scripts to train both modules from scratch. The four task checkpoints use the official frozen LeWM models.</p>
-      <div class="run"><pre id="commands"><code>git clone https://github.com/JohnnyBoy1013/LeShell.git
-cd LeShell
-python -m pip install -e '.[test,figures]'
-python -m pytest -q</code></pre><button type="button" class="copy" data-copy="commands"><svg><use href="#copy"/></svg>Copy</button></div>
-      <div class="links"><a href="https://github.com/JohnnyBoy1013/LeShell#train-and-evaluate">Training instructions</a><a href="https://github.com/JohnnyBoy1013/LeShell/releases/tag/v0.1.0">Model files</a><a href="data/training_curves.csv" download>Loss histories</a></div>
     </section>
     <section class="wrap section" id="citation">
       <div class="table-head"><h2>Citation</h2><button type="button" class="copy light" data-copy="bib"><svg><use href="#copy"/></svg>Copy BibTeX</button></div>
       <pre id="bib"><code>@misc{lv2026leshell,
   title  = {{LeShell}: Planning on the Gaussian Shell of {LeWorldModel}},
-  author = {Lv, Kai and Dong, Xingping},
+  author = {Lv, Kai and Fan, Heng and Dong, Xingping},
   year   = {2026},
-  url    = {https://github.com/JohnnyBoy1013/LeShell}
+  url    = {https://johnnyboy1013.github.io/leshell-project/}
 }</code></pre>
     </section>
   </main>
-  <footer class="wrap"><a class="wordmark" href="#top"><img src="assets/mark.svg" alt="" width="29" height="29">LeShell</a><span>Wuhan University</span><a href="mailto:kailv1013@whu.edu.cn">Contact</a></footer>
+  <footer class="wrap"><a class="wordmark" href="#top"><img src="assets/mark.svg" alt="" width="29" height="29">LeShell</a><span>Wuhan University &amp; University of North Texas</span><a href="mailto:kailv1013@whu.edu.cn,xingpingdong@whu.edu.cn">Contact</a></footer>
   <dialog id="inspector" aria-labelledby="task-title">
     <div class="topline"><div><p class="kicker">75-step goal offset</p><h2 id="task-title">Task</h2></div><button type="button" class="icon-button" id="close" aria-label="Close task"><svg><use href="#cross"/></svg></button></div>
-    <div class="comparison">
-      <figure><canvas width="224" height="224" aria-label="Recorded observation"></canvas><figcaption>Observation</figcaption></figure>
-      <figure><canvas width="224" height="224" aria-label="Target observation"></canvas><figcaption>Goal</figcaption></figure>
+    <div class="case-view">
+      <figure class="case-shell">
+        <div class="shell" id="case-shell">
+          <img width="1668" height="1350" alt="">
+          <svg viewBox="0 0 556 450" role="img" aria-label="Observed trajectory on the Gaussian shell"></svg>
+        </div>
+        <figcaption><span id="angle-now"></span><span id="distance-now"></span></figcaption>
+      </figure>
+      <div class="comparison">
+        <figure><canvas width="224" height="224" aria-label="Recorded observation"></canvas><figcaption>Observation</figcaption></figure>
+        <figure><canvas width="224" height="224" aria-label="Target observation"></canvas><figcaption>Goal</figcaption></figure>
+      </div>
     </div>
     <div class="transport">
       <button type="button" class="toggle icon-button" aria-label="Play rollouts"><svg><use href="#play"/></svg></button>
       <input type="range" min="0" max="75" value="0" aria-label="Inspect environment step">
-      <output class="counter">Step 00 / 75</output>
+      <output class="counter">Step 0</output>
     </div>
+    <div id="paper-frames" role="group" aria-label="Seven frames from the paper"></div>
     <div class="round-info"><strong id="round"></strong><span id="rule"></span></div>
     <p id="detail"></p>
     <p class="note" id="example-caption"></p>
+    <details class="projection-info">
+      <summary>How to read the trajectory</summary>
+      <p>The star marks the goal. Each blue dot is a validation frame from this task. The line follows the recorded rollout, with the seven frames from the paper marked along it.</p>
+      <p>Each point keeps its angle to the goal in the original 192-dimensional LeWM space. Longitude orders the dots by progress through their episodes and the line by elapsed steps. Only the angles to the goal have geometric meaning.</p>
+      <p>The blue equator marks 90° and the teal ring marks 60°. The displayed ℓ₂ distance comes from the original observation and goal embeddings. LeShell chooses its terminal rule using predicted endpoints at the start of each round.</p>
+    </details>
   </dialog>
 </body>
 </html>

@@ -1,167 +1,124 @@
-<p align="center"><img src="docs/assets/mark.svg" width="62" alt=""></p>
-
-<h1 align="center">LeShell</h1>
-<h3 align="center">Planning on the Gaussian Shell of LeWorldModel</h3>
+<p align="center">
+  <a href="https://johnnyboy1013.github.io/leshell-project/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="media/leshell-dark.png">
+      <img src="media/leshell.png" width="100%" alt="LeShell: Planning on the Gaussian Shell of LeWorldModel. A schematic search moves from the equator toward the goal at the pole.">
+    </picture>
+  </a>
+</p>
 
 <p align="center">
-  <a href="https://johnnyboy1013.github.io/">Kai Lv</a> &nbsp; · &nbsp;
-  <a href="https://xingpingdong.github.io/">Xingping Dong</a><sup>†</sup><br>
-  School of Computer Science, Wuhan University<br>
+  <strong><a href="https://johnnyboy1013.github.io/">Kai Lv</a></strong><sup>1</sup> &nbsp; · &nbsp;
+  <strong><a href="https://hengfan2010.github.io/">Heng Fan</a></strong><sup>2</sup> &nbsp; · &nbsp;
+  <strong><a href="https://xingpingdong.github.io/">Xingping Dong</a></strong><sup>1,†</sup><br>
+  <sup>1</sup> School of Computer Science, Wuhan University<br>
+  <sup>2</sup> Department of Computer Science and Engineering, University of North Texas<br>
   <sub>† Corresponding author</sub>
 </p>
 
 <p align="center">
-  <a href="#project-page">Project page</a> &nbsp; · &nbsp;
-  <a href="https://github.com/JohnnyBoy1013/LeShell/releases/tag/v0.1.0">Checkpoints and evaluation</a> &nbsp; · &nbsp;
-  <a href="#train-and-evaluate">Training</a> &nbsp; · &nbsp;
-  <a href="#citation">BibTeX</a>
+  <a href="https://johnnyboy1013.github.io/leshell-project/"><img src="media/project.svg" alt="Project page"></a>
+  <a href="https://github.com/JohnnyBoy1013/LeShell/releases/tag/v0.1.0"><img src="media/checkpoints.svg" alt="Checkpoints"></a>
+  <a href="#quick-start"><img src="media/start.svg" alt="Quick start"></a>
+  <a href="#results"><img src="media/results.svg" alt="Results"></a>
+  <a href="#citation"><img src="media/cite.svg" alt="BibTeX"></a>
 </p>
 
-![Recorded LeShell rollouts on TwoRoom, Push-T, Reacher and OGBench-Cube](media/rollouts.gif)
+**LeShell** plans from a current image to a goal image with a frozen [LeWorldModel](https://huggingface.co/collections/quentinll/lewm). It learns which actions to try and how many steps remain from the same offline trajectories.
 
-*One held-out example per task at a 75-step goal offset. These recordings play through three 25-step plans. Evaluation stops at first success.*
+[![Four recorded rollouts with synchronized goal-relative trajectories on TwoRoom, Push-T, Reacher and OGBench-Cube](media/rollouts.gif)](https://johnnyboy1013.github.io/leshell-project/#rollouts)
 
-LeShell plans from a current image and a goal image with a frozen [LeWorldModel](https://huggingface.co/collections/quentinll/lewm). Far from the goal, many predicted states have nearly identical Euclidean distances. LeShell learns which actions to try and how much progress they make from the same offline trajectories.
+[Inspect the four rollouts](https://johnnyboy1013.github.io/leshell-project/#rollouts) · [Watch the video](docs/media/rollouts.mp4)
+
+Each clip shows a held-out episode with a 75-step goal offset. The marker tracks the current observation, the star marks the goal, and the blue dots show validation frames. Each point preserves its angle to the goal in 192 dimensions. Longitude shows temporal order.
 
 ## Results
 
-| Goal offset | TwoRoom | Push-T | Reacher | OGBench-Cube | Average |
+With **116 predictor calls per decision**, LeShell plans 25 actions in **7.0 ms** on one RTX 4090 at the standard offset. The same weights and search budget apply at every offset.
+
+| Offset | TwoRoom | Push-T | Reacher | OGBench-Cube | Average |
 |---:|---:|---:|---:|---:|---:|
 | 25 | 99.6 ± 0.9 | 94.4 ± 4.6 | 100.0 ± 0.0 | 99.6 ± 0.9 | **98.4 ± 1.1** |
 | 50 | 100.0 ± 0.0 | 79.2 ± 3.9 | 100.0 ± 0.0 | 97.2 ± 1.1 | **94.1 ± 0.9** |
 | 75 | 100.0 ± 0.0 | 69.6 ± 6.5 | 100.0 ± 0.0 | 97.6 ± 1.7 | **91.8 ± 1.7** |
 
-Closed-loop success in percent, reported as the mean and sample standard deviation over five seeds. The 1,000 cases per offset have execution budgets of 50, 100 and 150 environment steps, respectively. All three offsets use the same weights.
+Closed-loop success (%) is the mean ± sample standard deviation over five seeds. Each offset uses 1,000 episodes with a budget of twice the goal offset.
 
-**116 predictor calls per decision.** At the 25-step offset, the paper reports 7.0 ms with CUDA Graph replay and 17.1 ms with eager PyTorch on a single RTX 4090.
+<details>
+<summary><strong>Compare all 14 methods</strong> · Four-task success (%) and decision time</summary>
 
-[Strict budgets and mean steps](docs/data/results.md) · [Per-seed scores](docs/data/success.json) · [Selected frozen LeWM baselines](docs/data/benchmarks.csv) · [Training curves](docs/assets/figures/fig_training_curves.pdf)
+| Method | 25 steps | 50 steps | 75 steps | Time (ms) |
+|:---|---:|---:|---:|---:|
+| Random | 22.2 ± 1.8 | 14.7 ± 2.8 | 13.5 ± 2.5 | 0.02 |
+| Fast-LeWM | 83.5 ± 2.5 | 69.0 ± 2.7 | 61.9 ± 3.6 | 134.8 |
+| Fast-LeWM + SC | 84.6 ± 2.1 | 67.9 ± 2.4 | 60.2 ± 4.1 | 383.0 |
+| Sub-JEPA | 87.4 ± 1.1 | 67.1 ± 1.3 | 54.5 ± 2.5 | 452.7 |
+| INTACT Direct | 90.0 ± 2.7 | 76.3 ± 1.4 | 67.9 ± 2.4 | 38.3 |
+| GCBC | 74.6 ± 2.1 | 76.7 ± 2.7 | 75.1 ± 2.7 | 2.69 |
+| GCIVL | 84.1 ± 2.3 | 82.7 ± 1.5 | 76.9 ± 1.0 | 2.64 |
+| GCIQL | 81.4 ± 2.5 | 70.9 ± 2.3 | 68.0 ± 1.7 | 2.65 |
+| LeWM + CEM | 83.8 ± 1.9 | 66.0 ± 1.9 | 53.5 ± 1.8 | 343.7 |
+| iCEM | 75.7 ± 1.2 | 61.6 ± 1.7 | 56.1 ± 2.5 | 340.3 |
+| LePlanner | 92.2 ± 2.4 | 73.1 ± 2.0 | 67.8 ± 2.0 | 30.2 |
+| GC-IDM\* | 95.2 ± 1.3 | 90.9 ± 1.7 | 85.7 ± 2.4 | 26.3 |
+| LeFlow | 95.6 ± 1.6 | 84.1 ± 1.8 | 75.6 ± 2.2 | 22.8 |
+| **LeShell** | **98.4 ± 1.1** | **94.1 ± 0.9** | **91.8 ± 1.7** | **7.0** |
+
+Time is measured per 25-step window at the 25-step offset. GC-IDM\* predicts five actions at a time, so its time accumulates the decisions within that window.
+
+</details>
+
+[Full results and strict budgets](docs/data/comparison.md) · [Per-seed scores](docs/data/success.json) · [Success CSV](docs/data/benchmarks.csv) · [Efficiency CSV](docs/data/efficiency.csv)
 
 ## Method
 
-[![LeShell offline training and planning](docs/assets/figures/method.png)](docs/assets/figures/method.pdf)
+Far from the goal, predicted states often have nearly identical Euclidean distances to it. LeShell uses the estimated number of remaining steps to distinguish these candidates.
 
-**Action-Proposal Beam Search** expands each active state with four actions from a goal-conditioned Gaussian mixture. The first four successors start separate groups. At each intermediate depth, each group keeps its two highest-ranked trajectories.
+[![Offline training and planning with the action proposal, frozen LeWM predictor and remaining-step estimator](docs/assets/figures/method.png)](docs/assets/figures/method.pdf)
 
-**Progress-Aware Guidance** ranks predicted successors by estimated remaining steps. At the last depth, if any candidate lies within a latent distance of √192 from the goal, LeShell selects the closest one across all groups. Otherwise it uses the remaining-step estimator.
+**Action-Proposal Beam Search** draws four actions per active state from a goal-conditioned Gaussian mixture. Each first action starts its own group. At intermediate depths, each group keeps the two trajectories with the lowest remaining-step estimates.
 
-## Environment
+**Progress-Aware Guidance** switches to Euclidean distance for terminal selection when any predicted endpoint lies within √192 of the goal. Otherwise, it selects the endpoint with the fewest estimated steps remaining.
 
-Use Linux with Python 3.10 and a CUDA GPU supporting bfloat16. The reference run uses PyTorch 2.6.0 with CUDA 12.4 on an RTX 4090. Run commands at the repository root.
+[Planner](src/leshell/beam.py) · [Networks](src/leshell/model.py) · [Training curves](docs/assets/figures/fig_training_curves.pdf) · [Evaluation protocol](protocol)
+
+## Quick start
+
+To verify the reported results on CPU, download all four [release assets](https://github.com/JohnnyBoy1013/LeShell/releases/tag/v0.1.0) into `../published/`. Run the following from the repository root with Python 3.10 on Linux.
 
 ```bash
 python3.10 -m venv ../leshell-env
 source ../leshell-env/bin/activate
 python -m pip install -e '.[test,figures]'
-export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl SDL_VIDEODRIVER=dummy
-python -m pytest -q -p no:cacheprovider
-```
 
-The tests check the paper splits, fixed goal cases, temporal Gaussian likelihood, first-hit labels, gradient isolation, search budget, and terminal rule. They can run on CPU.
-
-## Inputs
-
-Obtain the frozen model and the matching HDF5 dataset for each task from the [LeWM collection](https://huggingface.co/collections/quentinll/lewm). Keep the original episode order and decompress any compressed datasets. Each model directory contains `config.json` and `weights.pt`.
-
-| Task | Argument | LeWM repository name | HDF5 file |
-|---|---|---|---|
-| TwoRoom | `tworoom` | `quentinll/lewm-tworooms` | `tworoom.h5` |
-| Push-T | `pusht` | `quentinll/lewm-pusht` | `pusht_expert_train.h5` |
-| Reacher | `reacher` | `quentinll/lewm-reacher` | `reacher.h5` |
-| OGBench-Cube | `cube` | `quentinll/lewm-cube` | `cube_single_expert.h5` |
-
-The manifests in `protocol/` identify the frozen checkpoint, layout, train/validation/evaluation episode IDs, and exact start and goal rows for each test seed. The checksums distinguish the distributed split file from the historical split identifier embedded in the case files. Evaluation verifies every episode and window against the distributed split. The 72% / 8% / 20% separation applies to the LeShell modules. The frozen LeWM uses its original pretrained weights.
-
-## Use the released models
-
-Download the [release assets](https://github.com/JohnnyBoy1013/LeShell/releases/tag/v0.1.0) to a separate directory such as `../published/`. The checkpoints include both trained LeShell modules. To run a single case, extract the checkpoint archive and set the matching input paths.
-
-```bash
-unzip ../published/LeShell_checkpoints.zip -d ../published
-python scripts/evaluate.py \
-    --planner ../published/runs/pusht/planner.pt \
-    --world ../data/pusht/model \
-    --dataset ../data/pusht/pusht_expert_train.h5 \
-    --output ../smoke/pusht/eval --offsets 25 --seeds 42 --num-eval 1
-```
-
-To check the published numbers without a GPU, download all four release assets. The following commands verify the archives, combine the evaluation logs with the extracted checkpoints and regenerate the table and figure.
-
-```bash
 (cd ../published && sha256sum -c SHA256SUMS)
-unzip ../published/LeShell_evaluation.zip -d ../published
+unzip -n ../published/LeShell_checkpoints.zip -d ../published
+unzip -n ../published/LeShell_evaluation.zip -d ../published
 python scripts/summarize.py --runs ../published/runs
-python scripts/plot_losses.py --runs ../published/runs --output ../figures
 ```
 
-The release was trained from scratch using cached features from the official LeWM checkpoints. The 3,000 success indicators match the original run. Planned-action hashes differ in 210 episodes, and execution lengths differ in two. The paired records are included in `checks/paired_episodes.csv` in the evaluation archive.
+The summary checks the four planner files and all 3,000 evaluation records against the saved protocol. It writes `summary.md` and `summary.json` under `../published/runs/`.
 
 ## Train and evaluate
 
-Set the paths below for each task. Keep each run in its own directory. Both modules are initialized from scratch. The trainer never reads a previous planner.
-
-```bash
-TASK=pusht
-DATASET="../data/pusht/pusht_expert_train.h5"
-WORLD="../data/pusht/model"
-INPUTS="../prepared"
-RUNS="../runs"
-
-python scripts/prepare.py --task "$TASK" --dataset "$DATASET" --world "$WORLD" \
-    --output "$INPUTS"
-python scripts/train.py --task "$TASK" --inputs "$INPUTS" --world "$WORLD" \
-    --output "$RUNS/$TASK"
-python scripts/evaluate.py --planner "$RUNS/$TASK/planner.pt" --dataset "$DATASET" \
-    --world "$WORLD" --output "$RUNS/$TASK/eval"
-```
-
-Preparation encodes training and validation observations and computes statistics using training episodes. For fresh RGB encoding, the script disables cuDNN locally and uses the original row-aligned batches of 400, including the short final batch. It fills held-out slots with zeros without reading their images and discards features for those slots. This preserves the original bfloat16 batch shapes. If a row-aligned LeWM latent cache is already available, add `--latents-cache path/to/latents.npy` to the preparation command. Its sibling `encoding.json` must identify the model, dataset basename, total row count and latent dimension. Cached evaluation entries are excluded. Training verifies checksums for the prepared tensors and frozen weights.
-
-For a short check, run the trainer with `--steps 157` and a separate output path. The paper run uses 12,500 updates per module. Each module has its own AdamW optimizer, cosine schedule, sampling generator and minimum-validation-loss checkpoint. The resulting `planner.pt` combines the two selected states. `proposal.jsonl` and `value.jsonl` each contain 80 training interval means and 80 validation losses. `fit.json` records the selected steps, seeds, and model hashes.
-
-| Component | Seed | Objective | Validation |
-|---|---:|---|---|
-| Action proposal | 3073 | Four-component Gaussian mixture NLL per action dimension | 8,192 fixed pairs |
-| Remaining-step estimator | 3072 | MSE on log(1 + first-hit steps) | 8,192 fixed pairs |
-
-The estimator checks every primitive step, including step zero. Its training radius is 0.2 times the median five-step latent displacement over 160,000 sampled training starts. The value validation set is drawn after this calibration sample. The proposal draws its validation set from a fresh generator. The initialization code preserves the historical value network's RNG position. The temporary layers used to advance the RNG never receive a gradient. For exact numerical reproduction, the value estimator and evaluation use action statistics computed in source precision. Proposal training casts the actions to float32 before computing its statistics.
-
-## Paper results and curves
-
-Repeat the commands for all four task arguments, keeping the same `RUNS` directory. The plotting command only needs the two loss histories and `fit.json` for each task.
-
-```bash
-python scripts/plot_losses.py --runs "$RUNS" --output ../figures
-python scripts/summarize.py --runs "$RUNS"
-```
-
-The figure includes every recorded point without smoothing. The left axis is the proposal NLL and the right axis is the estimator MSE. Each dashed line averages training batches since the previous validation. Solid lines use the fixed validation sets.
-
-Evaluation runs the same planner for 25, 50 and 75 step goal offsets with budgets of 50, 100 and 150 environment steps. Four proposals, four root groups, two trajectories per group and a five-step horizon give 116 predictor calls per decision. The planner executes up to 25 controls before replanning. The terminal switch uses a fixed threshold of sqrt(192). CUDA Graph replay is enabled by default. Use `--eager` in a separate output directory to run the same search without graph capture.
-
-Each offset contains 50 cases per task for each of the five seeds 42 through 46. The summary reports the mean and sample standard deviation after pooling the four tasks within each seed. The strict metric counts success by the target offset. Unsuccessful rollouts contribute the full budget to the mean step count.
-
-## Project page
-
-The [interactive project page](docs/index.html) is a static site with bundled fonts, images and rollout frames. Open `docs/index.html` in your browser, or serve the site at [localhost:8000](http://localhost:8000).
-
-```bash
-python -m http.server 8000 --bind 127.0.0.1 --directory docs
-```
-
-Select a task to inspect its observation and goal side by side. Scrub through the three planning rounds to inspect the terminal distance and the rule used in each round. The comparison table switches between all three goal offsets.
+| Goal | Instructions |
+|:---|:---|
+| Run one Push-T episode on a GPU | [Inputs](docs/reproduction.md#inputs) · [Released checkpoints](docs/reproduction.md#run-one-episode) |
+| Train both modules from scratch | [Prepare, train and evaluate](docs/reproduction.md#train-and-evaluate) |
+| Regenerate the loss curves | [Plot the training logs](docs/reproduction.md#training-curves) |
+| Compare the release with the original run | [Reproduction checks](docs/reproduction.md#reproduction-checks) |
 
 ## Citation
 
 ```bibtex
 @misc{lv2026leshell,
-  title  = {{LeShell}: Planning on the Gaussian Shell of {LeWorldModel}},
-  author = {Lv, Kai and Dong, Xingping},
+  title  = {{LeShell}: Planning on the Gaussian Shell of LeWorldModel},
+  author = {Lv, Kai and Fan, Heng and Dong, Xingping},
   year   = {2026},
-  url    = {https://github.com/JohnnyBoy1013/LeShell}
+  url    = {https://johnnyboy1013.github.io/leshell-project/}
 }
 ```
 
 ## Acknowledgments
 
-LeShell builds on [LeWorldModel](https://huggingface.co/collections/quentinll/lewm), [Stable WorldModel](https://pypi.org/project/stable-worldmodel/) and [OGBench](https://github.com/seohongpark/ogbench). The project page uses [Inter](docs/assets/fonts/inter-OFL.txt) and [Manrope](docs/assets/fonts/manrope-OFL.txt) under their respective SIL Open Font Licenses.
+LeShell builds on [LeWorldModel](https://huggingface.co/collections/quentinll/lewm), [Stable WorldModel](https://pypi.org/project/stable-worldmodel/) and [OGBench](https://github.com/seohongpark/ogbench). The [local project page](docs/reproduction.md#offline-project-page) uses [Inter](docs/assets/fonts/inter-OFL.txt) and [Manrope](docs/assets/fonts/manrope-OFL.txt).

@@ -1,4 +1,124 @@
 method,goal_offset,task,success_mean_pct,success_std_pct,latency_at_25_ms
+Random,25,TwoRoom,24.0,1.4,0.02
+Random,25,Push-T,5.2,2.7,0.02
+Random,25,Reacher,12.0,4.7,0.02
+Random,25,OGBench-Cube,47.6,3.8,0.02
+Random,25,Average,22.2,1.8,0.02
+Random,50,TwoRoom,8.8,3.0,0.02
+Random,50,Push-T,1.6,0.9,0.02
+Random,50,Reacher,10.0,3.2,0.02
+Random,50,OGBench-Cube,38.4,9.5,0.02
+Random,50,Average,14.7,2.8,0.02
+Random,75,TwoRoom,2.4,1.7,0.02
+Random,75,Push-T,0.8,1.8,0.02
+Random,75,Reacher,11.6,3.6,0.02
+Random,75,OGBench-Cube,39.2,7.4,0.02
+Random,75,Average,13.5,2.5,0.02
+Fast-LeWM,25,TwoRoom,92.0,2.0,134.8
+Fast-LeWM,25,Push-T,88.0,2.0,134.8
+Fast-LeWM,25,Reacher,81.6,3.8,134.8
+Fast-LeWM,25,OGBench-Cube,72.4,6.2,134.8
+Fast-LeWM,25,Average,83.5,2.5,134.8
+Fast-LeWM,50,TwoRoom,74.4,5.2,134.8
+Fast-LeWM,50,Push-T,44.0,4.5,134.8
+Fast-LeWM,50,Reacher,96.0,2.4,134.8
+Fast-LeWM,50,OGBench-Cube,61.6,5.9,134.8
+Fast-LeWM,50,Average,69.0,2.7,134.8
+Fast-LeWM,75,TwoRoom,58.0,11.7,134.8
+Fast-LeWM,75,Push-T,28.8,2.3,134.8
+Fast-LeWM,75,Reacher,93.2,2.7,134.8
+Fast-LeWM,75,OGBench-Cube,67.6,6.7,134.8
+Fast-LeWM,75,Average,61.9,3.6,134.8
+Fast-LeWM + SC,25,TwoRoom,91.6,3.3,383.0
+Fast-LeWM + SC,25,Push-T,90.0,3.2,383.0
+Fast-LeWM + SC,25,Reacher,81.6,3.0,383.0
+Fast-LeWM + SC,25,OGBench-Cube,75.2,5.2,383.0
+Fast-LeWM + SC,25,Average,84.6,2.1,383.0
+Fast-LeWM + SC,50,TwoRoom,69.6,3.6,383.0
+Fast-LeWM + SC,50,Push-T,44.4,5.0,383.0
+Fast-LeWM + SC,50,Reacher,94.8,2.3,383.0
+Fast-LeWM + SC,50,OGBench-Cube,62.8,5.6,383.0
+Fast-LeWM + SC,50,Average,67.9,2.4,383.0
+Fast-LeWM + SC,75,TwoRoom,49.2,11.7,383.0
+Fast-LeWM + SC,75,Push-T,28.0,3.5,383.0
+Fast-LeWM + SC,75,Reacher,92.8,3.9,383.0
+Fast-LeWM + SC,75,OGBench-Cube,70.8,5.6,383.0
+Fast-LeWM + SC,75,Average,60.2,4.1,383.0
+Sub-JEPA,25,TwoRoom,92.8,1.8,452.7
+Sub-JEPA,25,Push-T,94.0,2.4,452.7
+Sub-JEPA,25,Reacher,86.0,3.2,452.7
+Sub-JEPA,25,OGBench-Cube,76.8,3.0,452.7
+Sub-JEPA,25,Average,87.4,1.1,452.7
+Sub-JEPA,50,TwoRoom,62.4,5.0,452.7
+Sub-JEPA,50,Push-T,48.8,4.8,452.7
+Sub-JEPA,50,Reacher,93.6,5.2,452.7
+Sub-JEPA,50,OGBench-Cube,63.6,5.2,452.7
+Sub-JEPA,50,Average,67.1,1.3,452.7
+Sub-JEPA,75,TwoRoom,32.8,5.2,452.7
+Sub-JEPA,75,Push-T,23.6,1.7,452.7
+Sub-JEPA,75,Reacher,88.8,4.4,452.7
+Sub-JEPA,75,OGBench-Cube,72.8,2.3,452.7
+Sub-JEPA,75,Average,54.5,2.5,452.7
+INTACT Direct,25,TwoRoom,98.0,1.4,38.3
+INTACT Direct,25,Push-T,72.4,9.8,38.3
+INTACT Direct,25,Reacher,97.6,2.6,38.3
+INTACT Direct,25,OGBench-Cube,92.0,3.2,38.3
+INTACT Direct,25,Average,90.0,2.7,38.3
+INTACT Direct,50,TwoRoom,97.6,3.3,38.3
+INTACT Direct,50,Push-T,38.4,4.3,38.3
+INTACT Direct,50,Reacher,98.0,2.4,38.3
+INTACT Direct,50,OGBench-Cube,71.2,5.2,38.3
+INTACT Direct,50,Average,76.3,1.4,38.3
+INTACT Direct,75,TwoRoom,79.2,5.8,38.3
+INTACT Direct,75,Push-T,19.2,7.3,38.3
+INTACT Direct,75,Reacher,98.8,1.1,38.3
+INTACT Direct,75,OGBench-Cube,74.4,6.5,38.3
+INTACT Direct,75,Average,67.9,2.4,38.3
+GCBC,25,TwoRoom,99.6,0.9,2.69
+GCBC,25,Push-T,78.0,5.8,2.69
+GCBC,25,Reacher,26.4,6.5,2.69
+GCBC,25,OGBench-Cube,94.4,3.3,2.69
+GCBC,25,Average,74.6,2.1,2.69
+GCBC,50,TwoRoom,98.0,2.4,2.69
+GCBC,50,Push-T,60.8,2.7,2.69
+GCBC,50,Reacher,55.6,8.3,2.69
+GCBC,50,OGBench-Cube,92.4,5.2,2.69
+GCBC,50,Average,76.7,2.7,2.69
+GCBC,75,TwoRoom,97.6,2.2,2.69
+GCBC,75,Push-T,45.6,3.3,2.69
+GCBC,75,Reacher,63.2,7.7,2.69
+GCBC,75,OGBench-Cube,94.0,2.4,2.69
+GCBC,75,Average,75.1,2.7,2.69
+GCIVL,25,TwoRoom,98.4,0.9,2.64
+GCIVL,25,Push-T,83.6,3.6,2.64
+GCIVL,25,Reacher,56.4,10.1,2.64
+GCIVL,25,OGBench-Cube,98.0,2.0,2.64
+GCIVL,25,Average,84.1,2.3,2.64
+GCIVL,50,TwoRoom,98.4,1.7,2.64
+GCIVL,50,Push-T,65.6,5.0,2.64
+GCIVL,50,Reacher,74.8,4.1,2.64
+GCIVL,50,OGBench-Cube,92.0,2.4,2.64
+GCIVL,50,Average,82.7,1.5,2.64
+GCIVL,75,TwoRoom,94.0,3.2,2.64
+GCIVL,75,Push-T,42.8,6.4,2.64
+GCIVL,75,Reacher,82.0,2.0,2.64
+GCIVL,75,OGBench-Cube,88.8,4.1,2.64
+GCIVL,75,Average,76.9,1.0,2.64
+GCIQL,25,TwoRoom,99.6,0.9,2.65
+GCIQL,25,Push-T,60.8,3.3,2.65
+GCIQL,25,Reacher,68.0,8.5,2.65
+GCIQL,25,OGBench-Cube,97.2,2.3,2.65
+GCIQL,25,Average,81.4,2.5,2.65
+GCIQL,50,TwoRoom,94.8,2.7,2.65
+GCIQL,50,Push-T,30.0,3.2,2.65
+GCIQL,50,Reacher,82.4,2.6,2.65
+GCIQL,50,OGBench-Cube,76.4,7.9,2.65
+GCIQL,50,Average,70.9,2.3,2.65
+GCIQL,75,TwoRoom,92.4,2.6,2.65
+GCIQL,75,Push-T,12.8,2.7,2.65
+GCIQL,75,Reacher,83.6,7.9,2.65
+GCIQL,75,OGBench-Cube,83.2,4.1,2.65
+GCIQL,75,Average,68.0,1.7,2.65
 LeWM + CEM,25,TwoRoom,87.2,4.4,343.7
 LeWM + CEM,25,Push-T,86.4,5.5,343.7
 LeWM + CEM,25,Reacher,97.6,1.7,343.7
@@ -44,6 +164,21 @@ LePlanner,75,Push-T,20.8,2.3,30.2
 LePlanner,75,Reacher,90.4,3.6,30.2
 LePlanner,75,OGBench-Cube,80.0,4.2,30.2
 LePlanner,75,Average,67.8,2.0,30.2
+GC-IDM*,25,TwoRoom,100.0,0.0,26.3
+GC-IDM*,25,Push-T,87.6,2.6,26.3
+GC-IDM*,25,Reacher,97.2,2.3,26.3
+GC-IDM*,25,OGBench-Cube,96.0,2.8,26.3
+GC-IDM*,25,Average,95.2,1.3,26.3
+GC-IDM*,50,TwoRoom,100.0,0.0,26.3
+GC-IDM*,50,Push-T,75.6,4.3,26.3
+GC-IDM*,50,Reacher,97.2,2.3,26.3
+GC-IDM*,50,OGBench-Cube,90.8,3.0,26.3
+GC-IDM*,50,Average,90.9,1.7,26.3
+GC-IDM*,75,TwoRoom,99.2,1.1,26.3
+GC-IDM*,75,Push-T,64.0,8.1,26.3
+GC-IDM*,75,Reacher,95.6,2.6,26.3
+GC-IDM*,75,OGBench-Cube,84.0,5.1,26.3
+GC-IDM*,75,Average,85.7,2.4,26.3
 LeFlow,25,TwoRoom,99.2,1.1,22.8
 LeFlow,25,Push-T,94.0,5.5,22.8
 LeFlow,25,Reacher,89.2,7.0,22.8

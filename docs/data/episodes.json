@@ -3,26 +3,48 @@
     "id": "tworoom",
     "title": "TwoRoom",
     "seed": 45,
-    "caseIndex": 4,
-    "episode": 496,
-    "firstSuccess": 47,
-    "terminalDistance": [
-      15.976353645324707,
-      3.394434690475464,
-      3.9331839084625244
+    "caseIndex": 16,
+    "episode": 3580,
+    "goalOffset": 75,
+    "firstSuccess": 48,
+    "endStep": 52,
+    "paperFrames": [
+      0,
+      9,
+      17,
+      26,
+      35,
+      43,
+      52
+    ],
+    "terminalL2": [
+      false,
+      true,
+      true
     ]
   },
   {
     "id": "pusht",
     "title": "Push-T",
-    "seed": 42,
-    "caseIndex": 30,
-    "episode": 11681,
-    "firstSuccess": 75,
-    "terminalDistance": [
-      18.19264030456543,
-      19.011701583862305,
-      3.9633941650390625
+    "seed": 46,
+    "caseIndex": 19,
+    "episode": 7382,
+    "goalOffset": 75,
+    "firstSuccess": 59,
+    "endStep": 62,
+    "paperFrames": [
+      0,
+      10,
+      21,
+      31,
+      41,
+      52,
+      62
+    ],
+    "terminalL2": [
+      false,
+      false,
+      true
     ]
   },
   {
@@ -31,11 +53,25 @@
     "seed": 42,
     "caseIndex": 14,
     "episode": 3537,
+    "goalOffset": 75,
     "firstSuccess": 44,
+    "endStep": 43,
+    "paperFrames": [
+      0,
+      7,
+      14,
+      22,
+      29,
+      36,
+      43
+    ],
+    "terminalL2": [
+      false,
+      true
+    ],
     "terminalDistance": [
       18.7209415435791,
-      1.1822401285171509,
-      1.0336172580718994
+      1.1822401285171509
     ]
   },
   {
@@ -44,7 +80,23 @@
     "seed": 43,
     "caseIndex": 25,
     "episode": 4909,
+    "goalOffset": 75,
     "firstSuccess": 50,
+    "endStep": 74,
+    "paperFrames": [
+      0,
+      12,
+      25,
+      37,
+      49,
+      62,
+      74
+    ],
+    "terminalL2": [
+      false,
+      false,
+      true
+    ],
     "terminalDistance": [
       19.43328285217285,
       14.495894432067871,

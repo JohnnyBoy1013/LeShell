@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="35" viewBox="0 0 102 35">
+  <title>BibTeX</title>
+  <rect x=".5" y=".5" width="101" height="34" rx="9" fill="#edf3ff" stroke="#cfdef8"/>
+  <g transform="translate(13 8.5) scale(.75)" fill="none" stroke="#173671" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3C4 3 9 12 3 12c6 0 1 9 5.5 9M15.5 3c4.5 0-.5 9 5.5 9-6 0-1 9-5.5 9"/></g>
+  <text x="38" y="22.5" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#173671">BibTeX</text>
+</svg>

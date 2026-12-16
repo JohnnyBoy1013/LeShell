@@ -7,7 +7,11 @@ authors:
   - given-names: Kai
     family-names: Lv
     affiliation: School of Computer Science, Wuhan University
+  - given-names: Heng
+    family-names: Fan
+    affiliation: Department of Computer Science and Engineering, University of North Texas
   - given-names: Xingping
     family-names: Dong
     affiliation: School of Computer Science, Wuhan University
 repository-code: "https://github.com/JohnnyBoy1013/LeShell"
+url: "https://johnnyboy1013.github.io/leshell-project/"
