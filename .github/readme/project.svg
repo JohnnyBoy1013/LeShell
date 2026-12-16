@@ -1,6 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="136" height="35" viewBox="0 0 136 35">
   <title>Project page</title>
   <rect x=".5" y=".5" width="135" height="34" rx="9" fill="#1c52dd" stroke="#1748d4"/>
-  <g transform="translate(13 8.5) scale(.75)" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5.5 5-5.5 13 0 18 5.5-5 5.5-13 0-18Z"/></g>
+  <g transform="translate(11 6.5) scale(.45833)" fill="none">
+    <g transform="rotate(12 24 25)">
+      <circle cx="24" cy="25" r="18.6" stroke="#d2e3ff" stroke-width="2.95"/>
+      <ellipse cx="24" cy="25" rx="22.6" ry="5.35" stroke="#b7d5ff" stroke-width="2.2"/>
+      <path d="M8.7 28.9C14 30.8 24.6 30.9 29.5 29.9C38.8 28 34.7 12.7 24 7.4" stroke="#fff" stroke-width="4.1" stroke-linecap="round"/>
+      <circle cx="30" cy="29.4" r="3.1" fill="#184edf" stroke="white" stroke-width="2.1"/>
+      <circle cx="8.7" cy="28.9" r="4.5" fill="#fff" stroke="#1748d4" stroke-width="1.8"/>
+      <path d="M24 .85Q25.6 5.85 31.3 7Q25.6 8.2 24 14Q22.55 8.2 16.7 7Q22.4 5.8 24 .85Z" fill="#ffbd42" stroke="#fff" stroke-linejoin="round" stroke-width="1.2"/>
+    </g>
+  </g>
   <text x="38" y="22.5" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" fill="#ffffff">Project page</text>
 </svg>
