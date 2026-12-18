@@ -18,6 +18,7 @@
 
 <p align="center">
   <a href="https://johnnyboy1013.github.io/leshell-project/"><img src=".github/readme/project.svg" alt="Project page"></a>
+  <a href="https://arxiv.org/abs/2612.27309"><img src=".github/readme/arxiv.svg" alt="LeShell on arXiv"></a>
   <a href="https://github.com/JohnnyBoy1013/LeShell/releases/tag/v0.1.0"><img src=".github/readme/checkpoints.svg" alt="Checkpoints"></a>
   <a href="#quick-start"><img src=".github/readme/start.svg" alt="Quick start"></a>
   <a href="#results"><img src=".github/readme/results.svg" alt="Results"></a>
@@ -139,12 +140,17 @@ After evaluating all four tasks, run `python scripts/summarize.py --runs runs`. 
 
 ## Citation
 
+[arXiv:2612.27309](https://arxiv.org/abs/2612.27309) · [Paper PDF](https://arxiv.org/pdf/2612.27309)
+
 ```bibtex
-@misc{lv2026leshell,
-  title  = {{LeShell}: Planning on the Gaussian Shell of LeWorldModel},
-  author = {Lv, Kai and Fan, Heng and Dong, Xingping},
-  year   = {2026},
-  url    = {https://johnnyboy1013.github.io/leshell-project/}
+@misc{lv2026leshellplanninggaussianshell,
+  title={{LeShell: Planning on the Gaussian Shell of LeWorldModel}},
+  author={Kai Lv and Heng Fan and Xingping Dong},
+  year={2026},
+  eprint={2612.27309},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2612.27309},
 }
 ```
 

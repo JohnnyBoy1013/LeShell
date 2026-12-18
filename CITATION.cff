@@ -15,3 +15,17 @@ authors:
     affiliation: School of Computer Science, Wuhan University
 repository-code: "https://github.com/JohnnyBoy1013/LeShell"
 url: "https://johnnyboy1013.github.io/leshell-project/"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "LeShell: Planning on the Gaussian Shell of LeWorldModel"
+  authors:
+    - given-names: Kai
+      family-names: Lv
+    - given-names: Heng
+      family-names: Fan
+    - given-names: Xingping
+      family-names: Dong
+  year: 2026
+  journal: "arXiv preprint arXiv:2612.27309"
+  url: "https://arxiv.org/abs/2612.27309"
